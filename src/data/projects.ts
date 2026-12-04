@@ -7,7 +7,7 @@ import { Project } from "./data-types";
 export const CURRENT_ROLE: Project = {
   name: "Fluidkey",
   description:
-    "I'm the CTO and a co-founder of Fluidkey, building private and secure onchain payments on top of stealth addresses and Smart Accounts.",
+    "Building private and secure onchain payments on top of stealth addresses and Smart Accounts.",
   logo: "/imgs/fluidkey-logo.png",
   href: "https://www.fluidkey.com",
   cta: "Visit fluidkey.com",
@@ -22,8 +22,8 @@ export const PAST_PROJECTS: Project[] = [
     name: "Daolize",
     description: "Social feeds co-creation for NFT communities in a permissionless environment.",
     logo: "/imgs/daolize-logo.jpg",
-    href: "https://daolize.com",
-    cta: "Find out more",
+    href: "https://x.com/daolize",
+    cta: "See the old profile",
   },
   {
     name: "Webflow AWS",

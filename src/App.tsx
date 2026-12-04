@@ -1,78 +1,51 @@
-import React from 'react';
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faTwitterSquare, faLinkedin, faGithub, faTelegram} from '@fortawesome/free-brands-svg-icons';
-import {faArchway} from "@fortawesome/free-solid-svg-icons";
+import React from "react";
+import { Hero } from "./components/hero/hero";
+import { CurrentRole } from "./components/current-role/current-role";
+import { PastProjects } from "./components/past-projects/past-projects";
 
-
+/**
+ * Root of the metony.lol landing page.
+ * Kept to pure composition: every section owns its own markup and data.
+ */
 function App() {
   return (
-    <div className="flex flex-col justify-center items-center min-h-screen bg-gradient-to-b from-blue-100 via-blue-100 to-blue-200 pb-10">
+    <div className="relative min-h-screen overflow-hidden bg-neutral-950 text-neutral-100 antialiased">
+      {/* Aurora blobs drift slowly behind the content; pointer-events-none so they never block clicks */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[32rem] w-[48rem] -translate-x-1/2 animate-drift rounded-full bg-indigo-600/25 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-1/3 h-96 w-96 animate-drift rounded-full bg-fuchsia-600/15 blur-3xl"
+        style={{ animationDelay: "-5s" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-2/3 h-96 w-96 animate-drift rounded-full bg-sky-600/10 blur-3xl"
+        style={{ animationDelay: "-9s" }}
+      />
 
-      <div className="w-40 h-40 mt-40">
-        <img className="w-full h-full object-cover rounded-full border-2 border-gray-300 shadow-md hover:shadow-lg hover:scale-110 transition" src="/metony.png" alt="Antonio"/>
-      </div>
+      {/* Faint grid fades out toward the bottom so it adds depth to the hero without cluttering the cards */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+          maskImage: "linear-gradient(to bottom, black, transparent 70%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black, transparent 70%)",
+        }}
+      />
 
-      <h1 className="text-2xl font-semibold text-gray-800 mt-4">metony.eth</h1>
+      <main className="relative mx-auto max-w-3xl px-5 pb-20">
+        <Hero />
+        <CurrentRole />
+        <PastProjects />
+      </main>
 
-      {/* Social links and Bio in one card */}
-      <div className="bg-white rounded-3xl shadow-md p-6 mt-6 max-w-md w-11/12 md:w-2/3 text-center hover:shadow-lg">
-        <div className="flex justify-center items-center space-x-4 mb-6">
-          <a href="https://twitter.com/0xMeTony" data-tooltip-target="tooltip-twitter" className="text-blue-400 hover:text-blue-600" target={"_blank"}>
-            <FontAwesomeIcon icon={faTwitterSquare} size={"xl"} />
-          </a>
-          <a href="https://warpcast.com/metony" className="text-purple-400 hover:text-purple-600" target={"_blank"}>
-            <FontAwesomeIcon icon={faArchway} size={"xl"} />
-          </a>
-          <a href="https://github.com/70nyIT" className="text-neutral-900 hover:text-neutral-950" target={"_blank"}>
-            <FontAwesomeIcon icon={faGithub} size={"xl"} />
-          </a>
-          <a href="https://t.me/t0nIT" className="text-blue-400 hover:text-blue-600" target={"_blank"}>
-            <FontAwesomeIcon icon={faTelegram} size={"xl"} />
-          </a>
-        </div>
-        <h2 className="text-xl font-bold mb-3">About me</h2>
-        <p className="text-gray-700 text-justify">
-          A passionate tech-guy with a strong engineering background. I love building in Blockchain space and led research.<br/> Blending my love for technology with lessons learned from coaching basketball, I'm dedicated to creating scalable, secure and open systems.
-        </p>
-      </div>
-
-      {/* Projects created */}
-      <div className="w-full md:w-2/3 mt-10 px-2">
-        <h2 className="text-xl font-bold mb-3 text-center">I've been working on ... </h2>
-        <div className="flex flex-wrap justify-center">
-          <div className="bg-white rounded-lg shadow-md p-6 flex flex-col m-2 md:w-5/12">
-            <img className="w-20 h-20 object-cover rounded-full" src="/imgs/safe-logo.png" alt="Project 1" />
-            <h3 className="text-xl font-bold mt-4">Stealth Safe</h3>
-            <p className="text-gray-700 mt-2 flex-grow">Enjoy the privacy of Stealth address with the flexibility of Smart Accounts. Submission at EthGlobal Paris 2023.</p>
-            <a href="https://ethglobal.com/showcase/stealth-safes-n6aj5" target={"_blank"} className="w-auto self-center mt-4 bg-white border-blue-500 border-0 text-blue-500 text-center rounded-3xl py-2 px-6 hover:bg-blue-600 hover:text-white">Find out more</a>
-          </div>
-          <div className="bg-white rounded-lg shadow-md p-6 flex flex-col m-2 md:w-5/12">
-            <img className="w-20 h-20 object-cover rounded-full" src="/imgs/daolize-logo.jpg" alt="Project 1" />
-            <h3 className="text-xl font-bold mt-4">Daolize</h3>
-            <p className="text-gray-700 mt-2 flex-grow">Social feeds co-creation for NFT communities in a permissionless environment.</p>
-            <a href="https://daolize.com" target={"_blank"} className="w-auto self-center mt-4 bg-white border-blue-500 border-0 text-blue-500 text-center rounded-3xl py-2 px-6 hover:bg-blue-600 hover:text-white">Find out more</a>
-          </div>
-          <div className="bg-white rounded-lg shadow-md p-6 flex flex-col m-2 md:w-5/12">
-            <img className="w-20 h-20 object-cover rounded-full" src="/imgs/tproof-logo.png" alt="Project 1" />
-            <h3 className="text-xl font-bold mt-4">tProof</h3>
-            <p className="text-gray-700 mt-2 flex-grow">Open source blockchain evidence that a file exists at a certain date with NFT as receipt.</p>
-            <a href="https://tproof.io" target={"_blank"} className="w-auto self-center mt-4 bg-white border-blue-500 border-0 text-blue-500 text-center rounded-3xl py-2 px-6 hover:bg-blue-600 hover:text-white">Find out more</a>
-          </div>
-          <div className="bg-white rounded-lg shadow-md p-6 flex flex-col m-2 md:w-5/12">
-            <img className="w-20 h-20 object-cover rounded-full" src="/imgs/webflow-aws-logo.png" alt="Project 1" />
-            <h3 className="text-xl font-bold mt-4">Webflow AWS</h3>
-            <p className="text-gray-700 mt-2 flex-grow">An out-of-the box tool written in Python to deploy your Webflow static website on AWS with a serverless architecture.</p>
-            <a href="https://github.com/odfdata/webflow-aws" target={"_blank"} className="w-auto self-center mt-4 bg-white border-blue-500 border-0 text-blue-500 text-center rounded-3xl py-2 px-6 hover:bg-blue-600 hover:text-white">Find out more</a>
-          </div>
-          <div className="bg-white rounded-lg shadow-md p-6 flex flex-col m-2 md:w-5/12">
-            <img className="w-20 h-20 object-cover rounded-full" src="/imgs/thesis-logo.png" alt="Project 1" />
-            <h3 className="text-xl font-bold mt-4">Reducing Water Footprint: More Crop per Drop</h3>
-            <p className="text-gray-700 mt-2 flex-grow">Master thesis for my Engineering studies. Published on <a href={"https://www.nature.com/ngeo/"} target={"_blank"} className={"underline"}>Nature</a>, it proves that we don't need extra land to feed up to 20B users on this planet.</p>
-            <a href="http://rdcu.be/yafR" target={"_blank"} className="w-auto self-center mt-4 bg-white border-blue-500 border-0 text-blue-500 text-center rounded-3xl py-2 px-6 hover:bg-blue-600 hover:text-white">Find out more</a>
-          </div>
-        </div>
-      </div>
-
+      <footer className="relative pb-10 text-center text-xs text-neutral-600">metony.lol</footer>
     </div>
   );
 }
